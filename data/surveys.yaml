@@ -1,5 +1,5 @@
 schema_version: awesome-hub.surveys.v1
-generated_at: '2026-12-19T04:23:52Z'
+generated_at: '2026-12-20T04:10:29Z'
 topics:
 - id: method
   label: method
@@ -7,7 +7,7 @@ topics:
   description: New world model architectures, training objectives, inference methods,
     or planning/control algorithms.
   description_zh: ''
-  paper_count: 1894
+  paper_count: 1898
   top_tags:
   - CV
   - AI
@@ -18,10 +18,10 @@ topics:
   - video generation
   - reinforcement learning
   component_averages:
-    citation_impact: 27.5
+    citation_impact: 27.4
     citation_velocity: 17.6
     graph_prestige: 1.0
-    methodology_quality: 57.7
+    methodology_quality: 57.6
     recency: 93.0
     reproducibility: 40.5
     topical_relevance: 45.4
@@ -70,101 +70,91 @@ topics:
     score: 79.0
     url: https://arxiv.org/abs/2602.08025
   related_work_outline:
-  - 'Mainstream direction: recent method work is dominated by diffusion-transformer
-    video world models for driving and robotics, with action-conditioned or context-conditioned
-    generation.'
-  - 'Shared research pattern: methods couple learned dynamics or generative video
-    models with policy, planning, or action interfaces and evaluate through long-horizon
-    rollout, downstream control, or zero-shot generalization.'
-  - 'Key differences: objective design ranges from mask reconstruction and physics-informed
-    losses to contextual latent dynamics; control interfaces range from latent imagination
-    to video-action diffusion and video plans.'
-  - 'Trend evolution: available high-ranking evidence is concentrated in 2023-2026,
-    showing a move from recurrent stochastic world models for sample-efficient RL
-    toward larger diffusion/transformer world models and consistency-focused benchmarks.'
-  - 'Open questions: transfer beyond reported task families, attribution of gains
-    to the model versus the surrounding system, long-term memory and action consistency,
-    and real-robot or physical validation remain unresolved.'
+  - 'Mainstream direction: architectures that unify generative video prediction with
+    diffusion transformers and self-supervised objectives.'
+  - 'Shared research pattern: adding representation, context, physics, or action priors
+    to improve long-horizon consistency and task transfer.'
+  - 'Key differences: some methods prioritize pixel-level video fidelity, while others
+    target latent planning dynamics or benchmarkable consistency.'
+  - 'Trend evolution: from recurrent latent dynamics toward diffusion-based unified
+    video-action and memory/spatial-consistency evaluation.'
+  - 'Open questions: whether gains transfer beyond reported benchmarks and how much
+    comes from the model rather than surrounding priors or planners.'
   related_work_outline_zh:
-  - 主流方向：近期方法工作以面向驾驶与机器人的扩散Transformer视频世界模型为主，加入动作或上下文条件生成。
-  - 研究共性：将学习到的动力学或生成视频模型与策略、规划、动作接口结合，并通过长时域展开、下游控制或零样本泛化评测。
-  - 关键差异：目标设计从掩码重建、物理一致性损失到上下文潜在动力学各异；控制接口包括潜在想象、视频-动作扩散和视频计划。
-  - 趋势演进：可用高排序证据集中在2023至2026年，显示从用于样本高效强化学习的循环随机世界模型，转向更大规模扩散/Transformer世界模型与一致性评测。
-  - 开放问题：跨任务族迁移、收益是否来自模型本身或周边系统、长期记忆与动作一致性，以及真实机器人或物理验证仍不明确。
+  - 主流方向：以扩散Transformer与自监督视频预测为核心，将世界模型用于驾驶、机器人等具身场景。
+  - 研究共性：通过表示、上下文、物理或动作先验改善长时域一致性与任务迁移能力。
+  - 关键差异：部分工作强调像素级视频保真度，部分工作更关注潜在规划动力学或可基准化的记忆一致性。
+  - 趋势演进：从循环潜在动力学向统一的视频-动作扩散与空间/记忆一致性评测演进。
+  - 开放问题：方法收益能否跨基准迁移，以及模型贡献是否与规划器、任务先验和评测设置充分隔离。
   literature_review:
     line_of_work_matrix:
-    - line: Context-conditioned recurrent and transformer world models for model-based
-        control
-      what_it_solves: Sample-efficient or zero-shot policy learning from imagined
-        trajectories by modeling latent dynamics under observed context.
-      what_remains_open: Context observability assumptions, limited CARL/Atari evaluation
-        scope, and transfer beyond reported dynamics are unverified.
-    - line: Diffusion-transformer video world models for driving and robot generation
-      what_it_solves: Long-horizon, multi-view, or action-conditioned video prediction
-        that supports policy or dynamics learning.
-      what_remains_open: Long-term memory consistency, cross-action-space generalization,
-        and real-robot deployment evidence remain weakly covered.
-    - line: Compositional and language-primitive-conditioned world models
-      what_it_solves: Generalization to unseen object, action, or goal combinations
-        by decomposing video generation into reusable primitives.
-      what_remains_open: Unseen primitives are unsupported, language parsing is a
-        dependency, and validation remains simulation-only.
-    - line: Benchmarks and evaluation protocols for world-model consistency and action
-        control
-      what_it_solves: Quantifying spatial consistency, memory consistency, and action-control
-        ability through loop navigation, scene graphs, or closed-loop video protocols.
-      what_remains_open: Evidence is mostly benchmark construction rather than method
-        improvement, with limited standardized long-horizon closed-loop comparison.
+    - line: Generative video world-model architectures
+      what_it_solves: scalable long-horizon and multi-view prediction for embodied
+        scenes via diffusion transformers plus reconstruction objectives
+      what_remains_open: how feature-level reconstruction and diffusion losses interact,
+        and whether designs transfer beyond driving or robot video benchmarks
+    - line: Latent dynamics and contextual planning models
+      what_it_solves: compact recurrent state-space models for sample-efficient policy
+        learning and zero-shot context changes
+      what_remains_open: context observability assumptions and limited task coverage
+        leave unseen-dynamics boundaries unresolved
+    - line: Physics- and language-compositional action interfaces
+      what_it_solves: coupling action, language, or physical constraints to video
+        generation for robot imagination and control
+      what_remains_open: evaluation is often simulation-only or limited to learned
+        primitive combinations; real-world physical plausibility is not established
+    - line: Consistency and control benchmarks
+      what_it_solves: measuring spatial, memory, and action-control properties that
+        pixel metrics miss
+      what_remains_open: benchmarks report current model failures but not yet a standard
+        protocol connecting consistency scores to downstream task success
     consensus:
-    - Model-based control and generative video modeling are converging on learned
-      dynamics that support policy learning or planning from imagined rollouts.
-    - Generative fidelity alone is treated as insufficient, so recent work adds downstream
-      control, zero-shot or long-horizon rollout, and consistency metrics.
-    - Transformer or diffusion backbones with stochastic or spatial-temporal objectives
-      are becoming the shared architectural substrate.
+    - World-model research increasingly combines generative sequence models with self-supervised
+      objectives for long-horizon prediction.
+    - Embodied settings require modeling both visual dynamics and action or intervention
+      interfaces, not passive video alone.
+    - Pixel-level fidelity is insufficient; evaluation is expanding toward consistency,
+      physical plausibility, and control.
     disagreements:
-    - 'Supervision target differs: some optimize visual reconstruction or generation,
-      while others add physics or consistency cues such as depth, keypoint dynamics,
-      or scene-graph consistency.'
-    - 'Control interface differs: some train policies inside latent imagination, while
-      others couple action and video diffusion or generate video plans for policy
-      execution.'
-    - 'Evaluation setting differs: closed-loop benchmarks, zero-shot contextual rollout,
-      and downstream simulation policy tasks are used with limited real-robot or broad
-      physical validation.'
+    - 'Methods differ in representation: some use latent recurrent state-space dynamics,
+      others use diffusion transformers for pixel or latent video generation.'
+    - Training and evaluation targets vary from zero-shot policy generalization in
+      contextual RL to benchmarked memory consistency and action controllability.
+    - Some works assume observable context or predefined language primitives, while
+      others learn physics or action dynamics without requiring external context labels.
     open_questions:
-    - Do reported gains transfer beyond the given task families, datasets, and contextual
-      dynamics?
-    - Can current generative world models maintain long-horizon memory and spatial
-      consistency while generalizing across unseen action spaces and embodiments?
-    - What evidence isolates the contribution of the dynamics model from the planner,
-      controller, dataset, and policy choices?
+    - How much of the reported improvement is attributable to the model architecture
+      and objective rather than dataset scale, planner, or evaluation protocol?
+    - Which consistency benchmark scores predict downstream task performance in real
+      robot or driving rollout settings?
+    - Can context- or primitive-conditioned world models handle entirely new dynamics
+      and object-action combinations beyond those represented in training data?
   literature_review_zh:
     研究路线矩阵:
-    - 路线: 上下文条件下的循环与Transformer世界模型用于基于模型的控制
-      解决的问题: 通过建模可观测上下文下的潜在动力学，从想象轨迹中实现样本高效或零样本策略学习。
-      尚未覆盖: 上下文可观测假设、有限的CARL/Atari评测范围，以及跨动力学迁移尚未验证。
-    - 路线: 面向驾驶与机器人的扩散Transformer视频世界模型
-      解决的问题: 长时域、多视角或动作条件下的视频预测，用于支持策略或动力学学习。
-      尚未覆盖: 长期记忆一致性、跨动作空间泛化与真实机器人部署证据仍较弱。
-    - 路线: 组合式与语言原语条件的世界模型
-      解决的问题: 通过将视频生成分解为可复用原语，泛化到未见物体、动作或目标组合。
-      尚未覆盖: 未见原语无法支持、依赖语言解析，且验证仍停留在仿真。
-    - 路线: 世界模型一致性与动作控制的基准与评测协议
-      解决的问题: 通过循环导航、场景图或闭环视频协议量化空间一致性、记忆一致性与动作控制能力。
-      尚未覆盖: 以基准构建为主，缺乏方法改进和标准化的长时域闭环比较。
+    - 路线: 生成式视频世界模型架构
+      解决的问题: 通过扩散Transformer与重建目标实现具身场景下的长时域、多视角预测
+      尚未覆盖: 特征级重建与扩散损失的交互机理，以及设计能否迁移到驾驶和机器人视频基准之外
+    - 路线: 潜在动力学与上下文规划模型
+      解决的问题: 用紧凑循环状态空间模型提升样本效率和面对上下文变化时的零样本策略泛化
+      尚未覆盖: 上下文可观测假设与任务覆盖较窄，未见动力学的边界仍不清楚
+    - 路线: 物理与语言组合动作接口
+      解决的问题: 将动作、语言或物理约束与视频生成耦合，支持机器人想象与控制
+      尚未覆盖: 评估多为仿真或已见原语组合，真实世界物理合理性尚未验证
+    - 路线: 记忆一致性与动作控制基准
+      解决的问题: 量化像素指标容易忽略的空间一致性、长期记忆和动作控制能力
+      尚未覆盖: 尚缺乏将一致性分数与下游任务成功率连接的标准协议
     共识:
-    - 基于模型的控制和生成式视频建模正汇聚到从想象轨迹中支持策略学习或规划的学习动力学上。
-    - 单纯生成质量被认为不足，近期工作增加下游控制、零样本或长时域展开以及一致性指标。
-    - Transformer或扩散骨干网络配合随机或时空目标成为共享架构基础。
+    - 世界模型研究越来越多地将生成式序列模型与自监督目标结合，以支持长时域预测。
+    - 具身场景要求同时建模视觉动力学和动作或干预接口，而不是仅预测被动视频。
+    - 像素级保真度不足以评判模型，评估正在扩展到一致性、物理合理性与可控性。
     分歧:
-    - 监督目标不同：一些方法优化视觉重建或生成，另一些加入深度、关键点动力学或场景图一致性等物理或一致性线索。
-    - 控制接口不同：一些方法在潜在想象中训练策略，另一些耦合动作与视频扩散，或先生成视频计划再执行策略。
-    - 评测设置不同：闭环基准、零样本上下文展开与仿真下游策略任务并存，真实机器人或广泛物理验证有限。
+    - 表示方式不同：一些使用潜在循环状态空间动力学，另一些使用扩散Transformer进行像素或潜在视频生成。
+    - 监督与评测目标不同：既有面向上下文强化学习的零样本策略泛化，也有面向记忆一致性和动作控制能力的基准测试。
+    - 假设不同：部分方法假设上下文可观测或语言原语可解析，另一些方法学习物理或动作动力学而不依赖外部标签。
     开放问题:
-    - 报告中的收益能否迁移到给定任务族、数据集和上下文动力学之外？
-    - 当前生成式世界模型能否在跨未知动作空间和机器人形态泛化时维持长期记忆与空间一致性？
-    - 哪些证据能够隔离动力学模型本身相对于规划器、控制器、数据集和策略选择的贡献？
+    - 报告中的改进多大程度来自模型架构和训练目标，而非数据规模、规划器或评测协议？
+    - 哪个一致性基准分数能预测真实机器人或驾驶长时域 rollout 的下游任务表现？
+    - 基于上下文或原语条件的世界模型能否处理训练分布之外的全新动力学和物体动作组合？
   synthesis_status: llm
   generation_notes: []
 - id: benchmark
@@ -173,7 +163,7 @@ topics:
   description: Datasets, evaluation suites, metrics, stress tests, leaderboards, or
     benchmark studies.
   description_zh: ''
-  paper_count: 1325
+  paper_count: 1326
   top_tags:
   - CV
   - world models
@@ -190,7 +180,7 @@ topics:
     methodology_quality: 62.7
     recency: 93.3
     reproducibility: 41.3
-    topical_relevance: 47.7
+    topical_relevance: 47.8
   top_papers:
   - id: maskgwm-a-generalizable-driving-world-model-with-video-mask-2025
     title: 'MaskGWM: A Generalizable Driving World Model with Video Mask Reconstruction'
@@ -236,93 +226,100 @@ topics:
     score: 78.4
     url: https://arxiv.org/abs/2405.12399
   related_work_outline:
-  - 'Mainstream direction: World-model benchmarking is consolidating around diagnostic
-    tasks for video prediction, spatial consistency, memory, and action control.'
-  - 'Shared research pattern: Evaluation is expanding from a single task score toward
-    multi-dimensional evidence, including visual fidelity, physical plausibility,
-    long-horizon consistency, and downstream policy utility.'
-  - 'Key differences: Works differ in evaluation targets, from downstream policy returns
-    on Atari or CARL to diagnostic video and scene consistency, and in task domains
-    ranging from Minecraft navigation to driving and robot manipulation.'
-  - 'Trend evolution: The evidence spans 2023-2026 and shows a shift from fast policy-centric
-    RL benchmarks toward closed-loop, long-horizon, embodied, and diagnostic world-model
-    evaluations; older foundations are not present in this packet.'
-  - 'Open questions: Whether proxy metrics align with decision utility, whether benchmark
-    conclusions generalize across domains and action spaces, and how to evaluate under
-    unobservable context remain unresolved.'
+  - 'Mainstream direction: The evidence concentrates on building action-conditioned,
+    open-domain world-model evaluations across driving, robotics, games, and reinforcement
+    learning, with diffusion and transformer architectures as dominant test objects.'
+  - 'Shared research pattern: Papers couple datasets, metrics, and public baselines
+    to test long-horizon prediction, spatial and memory consistency, action control,
+    and zero-shot generalization rather than isolated video quality. Read-first and
+    scores are treated as retrieval signals, not methodological evidence.'
+  - 'Key differences: Evaluated models differ in representation and supervision, including
+    stochastic latent states, video/action diffusion, physics-informed priors, mask
+    reconstruction, context conditioning, and loop-based scene-graph metrics.'
+  - 'Trend evolution: Available years are concentrated in 2023-2026; the frontier
+    is moving from agent-centric Atari-style evaluations toward generative, action-conditioned,
+    cross-domain consistency and policy-utility benchmarks.'
+  - 'Open questions: Proxy-metric alignment with downstream decisions, coverage beyond
+    curated tasks and videos, and reproducibility under missing limitations, artifacts,
+    and computational settings remain unresolved.'
   related_work_outline_zh:
-  - 主流方向：以世界模型诊断评估为中心，构建面向视频预测、空间一致性与动作控制的基准任务和数据集。
-  - 研究共性：评估从单一总分扩展为视觉保真、物理合理性、长期记忆与下游策略效用等多维证据。
-  - 关键差异：评测目标在策略回报、视频生成质量与空间/动作诊断之间不同，任务域从Minecraft导航到驾驶和机器人操作也存在差异。
-  - 趋势演进：证据集中在2023-2026年，从快速策略型RL基准逐步转向闭环、长时域、具身和诊断式世界模型评测。
-  - 开放问题：代理指标与下游价值是否一致，跨域和跨动作空间结论是否稳定，以及未观测上下文如何公平评测。
+  - 主流方向：证据集中在构建动作条件、开放域的世界模型评测，覆盖驾驶、机器人、游戏和强化学习，并以扩散和Transformer模型为主要评测对象。
+  - 研究共性：论文普遍将数据集、指标与公共基线结合，检验长时域预测、空间与记忆一致性、动作控制和零样本泛化，而非只看视频质量。
+  - 关键差异：被评模型在表示和监督信号上不同，包括随机潜状态、视频/动作扩散、物理先验、掩码重建、上下文条件和循环场景图指标。
+  - 趋势演进：现有证据集中在2023至2026年前沿，正从以智能体为中心的Atari式评测转向生成式、动作条件、跨域一致性和策略效用评测。
+  - 开放问题：代理指标与下游决策的一致性、覆盖超出少量任务和精选视频的能力，以及在局限性和工件信息缺失时结论的可复现性仍待解决。
   literature_review:
     line_of_work_matrix:
     - line: Benchmark task and dataset design
-      what_it_solves: Creates shared navigation, driving, and control settings that
-        make world-model capabilities such as spatial consistency and action control
-        comparable.
-      what_remains_open: Whether the task distribution covers real deployment settings,
-        unknown dynamics, and cross-action-space generalization remains unclear.
+      what_it_solves: Creates shared tasks and datasets for comparing world-model
+        spatial, memory, action, and long-horizon behavior.
+      what_remains_open: Whether task distributions cover driving, robotics, open-domain,
+        and real-world settings where world models should help.
     - line: Metric and stress-test design
-      what_it_solves: Probes prediction quality, visual detail, memory consistency,
-        action responsiveness, and physical plausibility beyond aggregate scores.
-      what_remains_open: Whether proxy metrics such as scene-graph consistency or
-        video fidelity align with downstream decision utility lacks direct evidence.
+      what_it_solves: Probes spatial consistency, memory consistency, action control,
+        and zero-shot generalization beyond aggregate scores.
+      what_remains_open: Alignment between these proxy metrics and the downstream
+        decisions users actually care about.
     - line: Comparable baselines and reporting
-      what_it_solves: Makes results auditable through shared baselines, datasets,
-        and standardized evaluation settings such as Atari 100k or CARL.
-      what_remains_open: Whether benchmark rankings remain stable across implementations,
-        compute budgets, and missing limitation or reproducibility details is not
-        verified.
+      what_it_solves: Makes results auditable through common baselines such as Atari
+        100k, CARL, NuScenes, OpenDV-2K, and Waymo.
+      what_remains_open: Stability across implementations and compute budgets, with
+        several limitation fields absent in the evidence.
+    - line: Downstream utility evaluation
+      what_it_solves: Assesses world models for policy training, policy evaluation,
+        zero-shot generalization, and robotic video synthesis.
+      what_remains_open: Evidence is limited to a few tasks or curated videos, leaving
+        cross-domain utility unclear.
     consensus:
-    - Recent work treats world-model evaluation as multi-dimensional, covering prediction,
-      spatial consistency, memory, action control, and downstream task return rather
-      than a single score.
-    - Diagnostic datasets and metrics are being introduced to isolate specific failure
-      modes such as long-horizon drift and weak action grounding.
-    - Diffusion-based and latent world models are increasingly validated through closed-loop
-      interaction or generated video, not only offline reconstruction error.
+    - Shared benchmarks increasingly emphasize open-domain, long-horizon, and action-conditioned
+      evaluation rather than only visual quality.
+    - Metric design is moving toward testable properties such as spatial consistency,
+      memory consistency, action control, and zero-shot generalization.
+    - Evaluation commonly relies on public suites including Atari 100k, CARL, NuScenes,
+      OpenDV-2K, Waymo, and Minecraft-style environments.
     disagreements:
-    - 'Evaluation targets differ: some work measures downstream policy returns on
-      Atari or CARL, while others report diagnostic video or scene consistency without
-      policy results.'
-    - 'Representation and training signals differ: context-conditioned recurrent states,
-      physics-informed auxiliary losses, mask reconstruction, and video-action diffusion
-      imply different assumptions about what a benchmark should capture.'
-    - 'Deployment settings differ: Minecraft loop navigation, driving, robot manipulation,
-      and Atari use different action spaces and generalization conditions, which may
-      explain divergent conclusions.'
+    - 'Representation and generation paradigms differ: discrete or stochastic latent
+      world models, video/action diffusion models, and physics-informed hybrid designs.'
+    - 'Supervision signals differ: mask reconstruction, observable context conditioning,
+      keypoint dynamics, temporal depth, unified video-action diffusion, or loop-based
+      scene-graph consistency.'
+    - 'Evaluation targets differ: agent score, zero-shot policy generalization, driving
+      video prediction, robotic video fidelity, and spatial or memory consistency
+      are emphasized differently.'
     open_questions:
-    - Do spatial consistency and action-control metrics transfer to real-world decision
-      utility, and what evidence would demonstrate alignment?
-    - How stable are benchmark conclusions across unseen domains, action spaces, implementations,
-      and compute budgets?
-    - Can benchmarks evaluate unobservable context or unknown dynamics, rather than
-      assuming context values or fixed task distributions are available?
+    - Do proxy metrics such as spatial-consistency, memory-consistency, action-control,
+      or human-normalized scores track downstream decision quality in unseen environments?
+    - Can benchmark coverage move beyond a small number of CARL tasks, curated Minecraft
+      scenes, or 250 selected videos to broader real-world settings?
+    - When limitation fields and artifact/citation metadata are missing, how stable
+      and reproducible are benchmark conclusions across implementations and compute
+      budgets?
   literature_review_zh:
     研究路线矩阵:
     - 路线: 基准任务与数据集设计
-      解决的问题: 构建共享导航、驾驶和控制任务，使空间一致性、动作控制等世界模型能力可比较
-      尚未覆盖: 任务分布是否覆盖真实部署场景、未知动力学和跨动作空间泛化仍不确定
+      解决的问题: 构建共享任务和数据集，使世界模型在空间、记忆、动作和长时域上可比。
+      尚未覆盖: 任务分布是否覆盖驾驶、机器人、开放域和真实世界设置仍缺少证据。
     - 路线: 指标与压力测试设计
-      解决的问题: 在总分之外检验预测、视觉细节、记忆一致性、动作响应和物理合理性
-      尚未覆盖: 场景图一致性或视频保真等代理指标与下游决策效用之间是否对齐尚缺证据
+      解决的问题: 在总分之外检验空间一致性、记忆一致性、动作控制和零样本泛化。
+      尚未覆盖: 代理指标与用户真正关心的下游决策之间是否一致尚未验证。
     - 路线: 可比基线与报告规范
-      解决的问题: 通过共享基准、数据集和标准化评测（如Atari 100k、CARL）提高结果可审计性
-      尚未覆盖: 结论在不同实现、算力预算、实现缺失与局限报告不足时是否稳定尚未验证
+      解决的问题: 通过 Atari 100k、CARL、NuScenes、OpenDV-2K、Waymo 等公共基线和开源工件让结果可审计。
+      尚未覆盖: 不同实现和算力预算下的结论稳定性缺少证据，且多项局限性字段缺失。
+    - 路线: 下游效用评测
+      解决的问题: 评估世界模型用于策略训练、策略评估、零样本泛化和机器人视频合成的实际收益。
+      尚未覆盖: 现有证据只覆盖少量任务或精选视频，跨域效用仍不明确。
     共识:
-    - 近期研究把世界模型评估视为多维问题，同时覆盖预测、空间一致性、记忆、动作控制与下游任务回报。
-    - 诊断型数据集和指标正被引入，以分离长时域漂移、动作接地弱等具体失败模式。
-    - 扩散模型和潜变量世界模型日益通过闭环交互或生成视频来验证，而不再仅看离线重建误差。
+    - 共享任务和数据集开始强调开放域、长时域与动作条件评估，而不是仅看视觉质量。
+    - 指标设计转向空间一致性、记忆一致性、动作控制和零样本泛化等可测试属性。
+    - 评估广泛依托 Atari 100k、CARL、NuScenes、OpenDV-2K、Waymo 和 Minecraft 类基准。
     分歧:
-    - 评测目标不同：一部分看Atari或CARL上的下游策略回报，另一部分只报告视频或场景一致性诊断。
-    - 表示与训练信号不同：上下文条件状态、物理信息辅助损失、掩码重建、视频-动作扩散隐含不同基准假设。
-    - 部署场景不同：Minecraft循环导航、驾驶、机器人操作和Atari的动作空间与泛化条件不同，可能解释结论差异。
+    - 表示与生成范式不同：有的采用离散或随机潜变量世界模型，有的采用视频/动作扩散，有的引入物理先验。
+    - 监督信号不同：掩码重建、上下文条件、关键点动力学、时间深度、统一视频动作扩散或循环场景图一致性。
+    - 评测目标不同：智能体分数、零样本策略泛化、驾驶视频预测、机器人视频生成与空间或记忆一致性分别被强调。
     开放问题:
-    - 空间一致性和动作控制指标能否迁移到真实决策价值？哪些证据能证明其对齐？
-    - 基准结论在未知域、不同动作空间、不同实现和算力预算下是否稳定？
-    - 当上下文值不可观测或动力学未知时，应如何设计公平评测？
+    - 空间一致性、记忆一致性、动作控制或人类归一化分数等代理指标能否反映未见环境中的下游决策质量？
+    - 基准覆盖能否从少量 CARL 任务、精选 Minecraft 场景或 250 段视频扩展到更广泛的真实设置？
+    - 在局限性字段和工件/引用信息缺失时，跨实现与算力预算的基准结论如何保证稳定和可复现？
   synthesis_status: llm
   generation_notes: []
 - id: system
@@ -343,7 +340,7 @@ topics:
   - benchmark
   component_averages:
     citation_impact: 29.4
-    citation_velocity: 18.9
+    citation_velocity: 19.0
     graph_prestige: 0.9
     methodology_quality: 62.3
     recency: 92.9
@@ -499,7 +496,7 @@ topics:
   description: Theoretical analysis, formalization, guarantees, scaling laws, or conceptual
     foundations.
   description_zh: ''
-  paper_count: 330
+  paper_count: 331
   top_tags:
   - AI
   - world models
@@ -510,13 +507,13 @@ topics:
   - reinforcement learning
   - video generation
   component_averages:
-    citation_impact: 30.8
+    citation_impact: 30.7
     citation_velocity: 16.6
     graph_prestige: 0.7
     methodology_quality: 63.3
     recency: 93.7
     reproducibility: 38.5
-    topical_relevance: 44.6
+    topical_relevance: 44.7
   top_papers:
   - id: unified-world-models-coupling-video-and-action-diffusion-fo-2025
     title: 'Unified World Models: Coupling Video and Action Diffusion for Pretraining
@@ -562,99 +559,104 @@ topics:
     score: 70.0
     url: https://arxiv.org/abs/2609.02531
   related_work_outline:
-  - 'Mainstream direction: Video generation models are being adapted or trained as
-    action-conditioned world models for robot manipulation and embodied decision-making.'
-  - 'Shared research pattern: Jointly modeling observations and actions using diffusion
-    or autoregressive backbones, with stronger action-frame alignment or physical
-    plausibility for transfer.'
-  - 'Key differences: Action injection and control differ by diffusion timesteps,
-    frame-level conditioning, learned masks, masked autoregression, or added depth;
-    evaluation targets also vary.'
-  - 'Trend evolution: Within the available 2024-2026 top-paper frontier, work is moving
-    toward larger diffusion transformers, post-training for physical plausibility,
-    and reusable pretrained video backbones.'
-  - 'Open questions: Whether formal state/dynamics taxonomies and scaling claims can
-    be validated beyond specific benchmarks, and whether verifier-reward and physics
-    signals are reliable.'
+  - 'Mainstream direction: Action-conditioned video generation has become the dominant
+    concrete target for world-model theory, centered on diffusion transformers and
+    unified observation-action pretraining for robot manipulation.'
+  - 'Shared research pattern: Work couples observations and actions in generative
+    architectures to support forward dynamics, policy learning, inverse dynamics,
+    and planning; key evidence is downstream task or simulator correlation.'
+  - 'Key differences: The field splits between adapting frozen pretrained video diffusion
+    models and training unified action-video models from scratch; representations
+    include RGB frames, depth, quantized or soft video tokens, and geometric latents.'
+  - 'Trend evolution: 2024 evidence stresses frame-level action alignment and parameter-free
+    adaptation; 2025 adds large multitask pretraining and faster autoregressive generation;
+    2026 shifts toward physics alignment, test-time verifiers, 3D-aware depth, and
+    persistence/causality taxonomies.'
+  - 'Open questions: Which formal state, persistence, causality, and evaluation assumptions
+    are necessary for video generation to serve as reliable world models across embodiments,
+    benchmarks, and deployment settings?'
   related_work_outline_zh:
-  - 主流方向：将视频生成模型适配或训练为动作条件化的世界模型，用于机器人操作与具身决策。
-  - 研究共性：使用扩散或自回归主干联合建模观测与动作，并强调动作-帧对齐或物理合理性以支持迁移。
-  - 关键差异：动作注入方式包括扩散时间步、帧级条件、学习掩码、掩码自回归和深度信息；评测目标也各有侧重。
-  - 趋势演进：在可用2024-2026前沿证据中，方法趋向更大扩散Transformer、物理合理性后训练和复用预训练视频骨干。
-  - 开放问题：状态/动态分类与缩放规律能否在特定基准之外被验证，验证器奖励与物理信号是否可靠。
+  - 主流方向：动作条件视频生成已成为世界模型理论的主要具象化目标，聚焦扩散Transformer与面向机器人操作的统一观测-动作预训练。
+  - 研究共性：研究将观测与动作耦合在生成架构中，以支持前向动态、策略学习、逆动态和规划，关键证据来自下游任务或模拟器相关性。
+  - 关键差异：路线分为适配冻结预训练视频扩散模型与从头统一训练动作-视频模型；表示涵盖RGB帧、深度、量化或软视频token及几何潜在。
+  - 趋势演进：2024年强调帧级动作对齐和无参数适配；2025年出现大规模多任务预训练与更快的自回归生成；2026年转向物理对齐、测试时验证、3D感知及持久性/因果性分类。
+  - 开放问题：视频生成要成为跨本体、跨基准和部署场景可靠的世界模型，需要满足哪些形式化的状态、持久性、因果性和评测假设？
   literature_review:
     line_of_work_matrix:
-    - line: State construction and dynamics formalization
-      what_it_solves: Clarifies what a world model must represent and separates state
-        construction from dynamics modeling in video generation.
-      what_remains_open: Proposed functional benchmarks for persistence and causality
-        are not yet validated against empirical model behavior.
-    - line: Action-conditioned visual world modeling
-      what_it_solves: Couples video prediction and action modeling to support policy
-        learning, forward/inverse dynamics, planning, and synthetic rollout evaluation.
-      what_remains_open: Real-world generalization beyond curated robotic datasets
-        and simulator-correlated metrics remains underevidenced; limitations are often
-        missing.
-    - line: Test-time verification and spatial reasoning
-      what_it_solves: Grounds trajectory selection in verifiable frame-anchored assertions
-        to improve world-model spatial reasoning under test-time scaling.
-      what_remains_open: Verifier calibration is poor and no method scales consistently
-        on MMSI-Bench, indicating an information bottleneck.
-    - line: Scaling behavior and evaluation guarantees
-      what_it_solves: Connects model scale, speed, data, and post-training to visual
-        fidelity, physical plausibility, and policy success.
-      what_remains_open: No formal scaling law or transfer guarantee is validated;
-        speed, benchmark wins, and artifact availability are verification gaps.
+    - line: Formal state and dynamics decomposition
+      what_it_solves: Clarifies world-model assumptions by separating state construction
+        from dynamics modeling and linking video generation to classic world-model
+        requirements.
+      what_remains_open: Whether real diffusion or masked autoregressive models satisfy
+        those formal conditions in realistic embodied settings remains unverified.
+    - line: Action-conditioned generative world modeling
+      what_it_solves: Generates future observation or action sequences conditioned
+        on robot actions to support policy, forward and inverse dynamics, planning,
+        or simulator use.
+      what_remains_open: Cross-embodiment transfer, closed-model adaptation trade-offs,
+        and reliability beyond tested visual or task metrics are still open.
+    - line: Test-time verifier and spatial assertion evaluation
+      what_it_solves: Probes whether world-model trajectories can improve spatial
+        reasoning under verifier grounding and test-time scaling.
+      what_remains_open: Verifier calibration and information bottlenecks remain,
+        and the observed gains are benchmark-specific and do not consistently scale.
+    - line: Scaling, physics alignment, and 3D-aware pretraining
+      what_it_solves: Uses large pretrained diffusion transformers, DPO post-training,
+        or depth prediction to improve physical plausibility, speed, and controllability.
+      what_remains_open: Evidence is still concentrated on narrow benchmarks and lacks
+        direct transfer or failure prediction.
     consensus:
-    - World-model research centers on coupling visual prediction with action conditioning
-      rather than on passive video generation alone.
-    - Stronger action-frame alignment, physical plausibility, and trajectory consistency
-      are treated as prerequisites for downstream policy learning, planning, and evaluation.
-    - Evidence separates popularity and reproducibility scores from methodology and
-      results; missing limitation, code, or benchmark details are verification gaps.
+    - Action-conditioned video generation has become a central embodied substrate
+      for world models, used to predict future observations and support planning,
+      policy evaluation, or control.
+    - Visual fidelity alone is insufficient to prove world-model value; evaluation
+      needs to extend toward downstream task correlation, physical plausibility, spatial
+      assertions, or functional benchmarks.
+    - Coupling action and observation in a unified generative pathway is considered
+      promising, but state persistence, causality, and cross-domain transfer remain
+      shared gaps.
     disagreements:
-    - 'Action conditioning is implemented differently: joint diffusion timesteps,
-      frame-level modules, learned output masks, masked autoregression, or joint RGB-depth
-      prediction.'
-    - Some approaches adapt frozen pretrained video diffusion backbones, while others
-      train or post-train large transformers, implying different data and compute
-      assumptions.
-    - Evaluation targets differ among visual fidelity, simulator correlation, physical
-      plausibility, zero-shot embodied benchmarks, and verifier-based spatial reasoning,
-      leading to inconsistent conclusions.
+    - 'Representation choices differ: some models predict future RGB video only, while
+      others jointly predict action, RGB, and depth or geometric latents.'
+    - 'Training and interaction paths differ: some adapt frozen pretrained video diffusion
+      models without parameter access, while others pretrain unified action-video
+      transformers from large robot datasets.'
+    - 'Evaluation targets differ: one strand prioritizes visual quality, speed, and
+      physical plausibility benchmarks; another uses verifier-based spatial assertions
+      and reports inconsistent test-time scaling.'
     open_questions:
-    - Can formal state/dynamics distinctions predict which models improve on functional
-      persistence and causality benchmarks?
-    - Do physically plausible rollout models transfer across unseen embodiments, tasks,
-      and longer horizons without exposing dataset or simulator bias?
-    - How should verifier-based test-time scaling be designed when world-model rollouts
-      create an information bottleneck and reward signals are poorly calibrated?
+    - What formal persistence and causality conditions must action-conditioned video
+      generation meet to support planning rather than only visually plausible rollouts?
+    - Which evaluation signals best predict transfer to real robot policies or simulators
+      across embodiments, given that benchmark results can diverge?
+    - How should scaling and post-training alignment be validated for predictable
+      failure and cross-domain transfer instead of aggregate visual or benchmark gains?
   literature_review_zh:
     研究路线矩阵:
-    - 路线: 状态构建与动态建模形式化
-      解决的问题: 澄清世界模型必须表示什么，并区分视频生成中的状态构建与动态建模。
-      尚未覆盖: 所提议的持久性与因果性功能基准尚未在经验模型行为上得到验证。
-    - 路线: 动作条件化视觉世界建模
-      解决的问题: 耦合视频预测与动作建模，支持策略学习、前向/逆向动力学、规划与合成rollout评估。
-      尚未覆盖: 在精选机器人数据集和仿真相关指标之外的现实泛化证据不足，方法局限性常缺失。
-    - 路线: 测试时验证与空间推理
-      解决的问题: 将轨迹选择建立在可验证的帧锚定断言上，以改善测试时缩放下的空间推理。
-      尚未覆盖: 验证器校准较差，在MMSI-Bench上没有方法实现一致缩放，存在信息瓶颈。
-    - 路线: 缩放行为与评测保证
-      解决的问题: 将模型规模、速度、数据与后训练同视觉保真度、物理合理性和策略成功率联系起来。
-      尚未覆盖: 缺少经过验证的缩放规律或迁移保证；速度、基准排名和工件可用性仍属验证缺口。
+    - 路线: 状态与动态的形式化分解
+      解决的问题: 澄清视频生成式世界模型需要哪些状态构建和动态建模假设
+      尚未覆盖: 形式条件是否与真实扩散或自回归模型行为一致仍缺少证据
+    - 路线: 动作条件生成式世界建模
+      解决的问题: 根据动作生成未来观测或动作序列，支持策略、规划与模拟器
+      尚未覆盖: 跨本体迁移、闭源模型适配和测试集之外可靠性
+    - 路线: 测试时验证与空间断言
+      解决的问题: 检验世界模型轨迹能否通过可验证微断言改善空间推理
+      尚未覆盖: 验证器校准、信息瓶颈与基准不一致
+    - 路线: 缩放、物理对齐与3D感知预训练
+      解决的问题: 通过大规模扩散Transformer、DPO后训练或深度预测提高物理合理性和可控性
+      尚未覆盖: 直接转移和失败预测验证仍不足
     共识:
-    - 研究核心是将视觉预测与动作条件化相结合，而非仅进行被动视频生成。
-    - 更强的动作-帧对齐、物理合理性和轨迹一致性被视为支持后续策略学习、规划与评测的前提。
-    - 证据区分了热度/可复现性信号与方法学证据；缺失的局限性、代码或基准细节属于验证缺口。
+    - 动作条件视频生成已成为世界模型研究的主要具身化验证载体，用于未来观测预测并支持规划、策略评估或控制。
+    - 视觉保真度不足以单独证明世界模型价值，评测需要扩展到下游任务相关性、物理合理性或功能性基准。
+    - 统一耦合动作与观测的生成路径被认为有前途，但状态持久性、因果性与跨域转移仍被共同视为缺口。
     分歧:
-    - 动作条件化方式不同：联合扩散时间步、帧级模块、学习掩码、掩码自回归或RGB-深度联合预测。
-    - 部分方法适配冻结的预训练视频扩散骨干，部分训练或后训练大型Transformer，其数据与算力假设不同。
-    - 评测目标在视觉保真度、仿真相关性、物理合理性、零样本具身基准和基于验证器的空间推理之间不同，结论并不一致。
+    - 表示方式不同：有的主要预测未来RGB视频，有的联合预测动作、RGB和深度或几何潜在。
+    - 训练与交互路径不同：有的无参数访问地适配冻结预训练视频扩散模型，有的在大规模机器人数据上统一预训练动作-视频Transformer。
+    - 评测目标不同：一类重视视觉质量、速度和物理合理性基准，另一类强调基于验证器的空间断言并发现测试时缩放不稳定。
     开放问题:
-    - 形式化的状态/动态划分能否预测模型在持久性与因果性功能基准上的改进？
-    - 物理合理的rollout模型能否泛化到未见本体、任务和更长时域，而不暴露数据集或仿真器偏差？
-    - 当世界模型rollout形成信息瓶颈且奖励信号校准不良时，应如何设计基于验证器的测试时缩放？
+    - 动作条件视频生成需要满足哪些形式化的持久性与因果条件，才能实现规划而不只是视觉逼真预测？
+    - 哪些评测信号能预测跨本体真实策略或模拟器迁移，尤其在不同基准结果出现分歧时？
+    - 缩放与后训练对齐如何通过可预测故障和跨域迁移进行直接验证，而非仅凭聚合视觉或基准分数？
   synthesis_status: llm
   generation_notes: []
 - id: survey
@@ -824,7 +826,7 @@ topics:
   description: Domain applications of world models, such as robotics, driving, games,
     healthcare, or scientific simulation.
   description_zh: ''
-  paper_count: 1847
+  paper_count: 1850
   top_tags:
   - CV
   - AI
@@ -887,102 +889,98 @@ topics:
     score: 79.0
     url: https://arxiv.org/abs/2602.08025
   related_work_outline:
-  - 'Mainstream direction: domain-specific world models for driving, robotics, and
-    interactive control, with generative video prediction as the central form of future-state
-    modeling.'
-  - 'Shared research pattern: coupling visual prediction with actions, dynamics, context,
-    or language so that generated futures are more controllable and task-relevant.'
-  - 'Key differences: structural priors and evaluation targets differ; some add physics
-    or compositional language, others unify video-action diffusion, and others build
-    memory/action-control benchmarks.'
-  - 'Trend evolution: from 2023 Atari model-based RL efficiency to 2024 contextual
-    and robot video generation, then 2025-2026 large-scale driving/robotics models
-    and open evaluation benchmarks.'
-  - 'Open questions: cross-domain transfer, long-term memory and action consistency,
-    and whether simulation/video metrics align with real-world safety and task success.'
+  - 'Mainstream direction: application-specific world models for embodied control
+    and autonomous driving, emphasizing video prediction and action-conditioned generation.'
+  - 'Shared research pattern: conditional generative models such as diffusion and
+    transformer architectures are trained on domain-specific video, action, language,
+    context, or physics signals to predict future observations for planning or policy
+    learning.'
+  - 'Key differences: some approaches prioritize visual fidelity and physical plausibility,
+    while others target policy/dynamics learning; evaluation objectives include memory
+    consistency, spatial consistency, long-horizon prediction, and zero-shot generalization.'
+  - 'Trend evolution: the field is moving from latent world models for reinforcement
+    learning toward large multimodal diffusion and transformer models for embodied
+    applications, with new benchmarks probing memory, action control, and consistency.'
+  - 'Open questions: generalization across embodiments, datasets, action spaces, and
+    environments remains unresolved; the link between simulation gains and real-world
+    safety or operational outcomes is still underverified.'
   related_work_outline_zh:
-  - 主流方向：围绕驾驶、机器人和交互控制构建领域世界模型，以生成式视频预测作为未来状态建模的核心。
-  - 研究共性：将视觉预测与动作、动力学、上下文或语言耦合，使生成的未来状态更可控且更贴合任务。
-  - 关键差异：结构先验和评测靶点不同；有的加入物理或组合语言，有的统一视频-动作扩散，有的构建记忆与动作控制基准。
-  - 趋势演进：从2023年Atari模型基强化学习效率，到2024年上下文与机器人视频生成，再到2025-2026年大规模驾驶/机器人模型与评测基准。
-  - 开放问题：跨域迁移、长程记忆与动作一致性，以及仿真/视频指标能否对齐真实世界安全和任务成功。
+  - 主流方向：面向具身控制和自动驾驶等具体领域的世界模型，重点在视频预测和动作条件生成。
+  - 研究共性：以扩散或Transformer等条件生成模型学习领域视频、动作、语言、上下文或物理信号中的未来观测与动力学。
+  - 关键差异：有的偏重视觉保真与物理合理性，有的偏重策略/动力学学习，评测目标涉及记忆一致性、空间一致性、零样本泛化等。
+  - 趋势演进：从强化学习中的潜在世界模型（如Dreamer、STORM）扩展到大规模多模态扩散或Transformer具身应用，并出现专门评测基准。
+  - 开放问题：跨本体、数据集、动作空间和环境的泛化，以及仿真到真实安全结果的一致性仍待验证。
   literature_review:
     line_of_work_matrix:
-    - line: Driving world models and multi-view video prediction
-      what_it_solves: Long-horizon and multi-view scene prediction for autonomous
-        driving, evaluated on Nuscenes, OpenDV-2K, and zero-shot Waymo settings.
-      what_remains_open: Real-world safety and operational alignment beyond validation
-        metrics; closed-loop driving deployment evidence is not established in the
-        packet.
-    - line: Embodied robotic video generation and action-coupled pretraining
-      what_it_solves: Generating physically plausible or language-composable robot
-        videos, and learning policies or dynamics from large multitask robot datasets.
-      what_remains_open: Generalization beyond seen primitive combinations or simulation,
-        and transfer from video/action pretraining to physical robots.
-    - line: Model-based RL world models for interactive agents
-      what_it_solves: Efficient policy learning from imagined trajectories in Atari
-        and contextual control tasks, using stochastic or contextual latent state
-        models.
-      what_remains_open: Broader evaluation is limited; two CARL tasks or Atari benchmarks
-        may not cover unseen dynamics, partial observability, or physical interaction.
-    - line: Benchmarks for spatial, memory, and action-control consistency
-      what_it_solves: Providing datasets and metrics to quantify spatial consistency,
-        memory consistency, and action control in generative world models.
-      what_remains_open: Some benchmark reports lack paired model results; long-term
-        consistency and cross-action-space generalization remain unresolved.
+    - line: Embodied robot video generation and imagination
+      what_it_solves: They use language, action, or physics signals to generate robot
+        video plans and imagined trajectories for downstream policy learning or evaluation.
+      what_remains_open: Evidence is often limited to simulation or seen primitive
+        combinations, with unclear real-robot transfer and support for entirely novel
+        primitives.
+    - line: Autonomous driving world models
+      what_it_solves: They build multi-view and long-horizon scene prediction models
+        for driving datasets and zero-shot driving video generation.
+      what_remains_open: Open-loop visual prediction gains have not been connected
+        to real-world closed-loop safety or operational outcomes.
+    - line: Reinforcement learning world models
+      what_it_solves: They learn latent dynamics for sample-efficient policy optimization
+        and contextual zero-shot generalization in benchmark control tasks.
+      what_remains_open: Assumptions such as observable context and evaluations on
+        narrow benchmark tasks leave transfer to broader embodied settings unverified.
+    - line: World model evaluation benchmarks
+      what_it_solves: They construct datasets and consistency scores for spatial consistency,
+        memory consistency, and action control in open-world or open-domain settings.
+      what_remains_open: It remains unclear whether benchmark scores predict downstream
+        real-task success or generalize across varied action spaces and viewpoints.
     consensus:
-    - Domain application work converges on generative world models that predict future
-      visual states rather than only learning value or policy functions.
-    - Several approaches integrate actions, context variables, physical constraints,
-      or language to make predictions more controllable and task-relevant.
-    - Recent application-oriented evaluation is shifting toward long-horizon, multi-view,
-      zero-shot, and closed-loop consistency metrics instead of single-step reconstruction
-      only.
+    - World models are being specialized to concrete domains by conditioning on video,
+      language, action, context, or physics cues.
+    - Recent work increasingly reports evidence on standard datasets or benchmarks
+      for generation quality, policy performance, or consistency rather than only
+      qualitative demonstrations.
+    - Most settings assume known or parsed action, language, or context signals as
+      model inputs or evaluation conditions.
     disagreements:
-    - 'Conditioning strategy differs: physics-informed depth/keypoint supervision,
-      compositional language primitives, unified video-action diffusion, and contextual
-      latent state inference each emphasize different structural sources.'
-    - 'Evaluation targets differ: driving datasets, robot manipulation datasets, Atari/CARL
-      control benchmarks, and Minecraft/open-domain video benchmarks impose different
-      generalization pressures.'
-    - 'Deployment and interaction assumptions differ: some systems prioritize offline
-      video generation or pretraining, while others focus on closed-loop policy learning
-      or action-conditioned control.'
+    - 'Representation differs: some methods learn latent state-space dynamics for
+      policy optimization while others generate high-dimensional video as a world
+      simulator.'
+    - Supervision objectives differ, with emphasis split among pixel-level generation
+      fidelity, physical plausibility, and downstream policy success.
+    - Evaluation settings differ between open-loop prediction and closed-loop control,
+      and across Atari, CARL, driving datasets, Minecraft, and open-domain videos.
     open_questions:
-    - Can improvements on CARL, RT-X, Atari, Nuscenes, OpenDV-2K, or Waymo transfer
-      to unseen embodiments, domains, and physical environments when only limited
-      tasks or simulation are tested?
-    - What model design can maintain long-term memory consistency and generalize across
-      different action spaces, given current benchmarks identify these as persistent
-      challenges?
-    - Which metrics connect video fidelity or benchmark success to real-world safety
-      and task success, and how should missing code, dataset, baseline, or limitation
-      details be treated as verification gaps?
+    - Can improvements on driving datasets such as NuScenes, OpenDV-2K, and Waymo
+      transfer to real-world safety or closed-loop operating outcomes?
+    - How can world models remain reliable when encountering unseen primitives, contexts,
+      embodiments, or action spaces beyond training data?
+    - Which benchmark metrics effectively predict real robot policy success, long-term
+      memory consistency, and action control?
   literature_review_zh:
     研究路线矩阵:
-    - 路线: 驾驶世界模型与多视角视频预测
-      解决的问题: 在Nuscenes、OpenDV-2K和零样本Waymo设置下完成长时域、多视角驾驶场景预测。
-      尚未覆盖: 验证指标之外的真实安全与闭环运营一致性仍缺少证据。
-    - 路线: 具身机器人视频生成与动作耦合计预训练
-      解决的问题: 生成物理合理或可由语言组合的机器人视频，并利用大规模多任务机器人数据学习策略和动力学。
-      尚未覆盖: 未见原语组合或仿真之外的泛化，以及从视频/动作预训练到真实机器人的迁移。
-    - 路线: 交互式智能体的模型基强化学习世界模型
-      解决的问题: 通过想象轨迹在Atari和上下文控制任务中高效学习策略，使用随机或上下文潜在状态模型。
-      尚未覆盖: 评估范围较窄，两个CARL任务或Atari场景不足以验证未知动力学、部分可观测和真实交互。
-    - 路线: 空间、记忆与动作控制一致性基准
-      解决的问题: 提供数据集和度量，量化生成世界模型的空间一致性、记忆一致性与动作控制。
-      尚未覆盖: 部分基准未同步报告模型结果；长程一致性和跨动作空间泛化仍未解决。
+    - 路线: 具身机器人视频生成与想象
+      解决的问题: 利用语言、动作或物理信号生成机器人视频计划和想象轨迹，以支持下游策略学习或评测。
+      尚未覆盖: 证据多限于仿真或已见过的原语组合，真实机器人迁移和全新原语支持仍不明确。
+    - 路线: 自动驾驶世界模型
+      解决的问题: 面向驾驶数据集构建多视角、长时域场景预测模型，并进行零样本驾驶视频生成。
+      尚未覆盖: 开放环视觉预测收益尚未与真实闭环安全或运营结果建立关联。
+    - 路线: 强化学习世界模型
+      解决的问题: 学习潜在动力学以实现样本高效策略优化，并在基准控制任务上获得上下文零样本泛化。
+      尚未覆盖: 可观测上下文假设和较窄任务评测使向广泛具身环境的迁移未被验证。
+    - 路线: 世界模型评测基准
+      解决的问题: 构建数据集和一致性分数，量化开放世界或开放域中的空间一致性、记忆一致性与动作控制。
+      尚未覆盖: 基准分数能否预测真实下游任务成功，以及能否跨动作空间和视角泛化仍不清楚。
     共识:
-    - 领域应用工作集中涌现为生成式世界模型，预测未来视觉状态而不仅是学习价值或策略函数。
-    - 多种方法引入动作、上下文变量、物理约束或语言，使预测更可控且更接近任务需求。
-    - 近期应用评测从单步重建转向长时域、多视角、零样本和闭环一致性指标。
+    - 世界模型正通过视频、语言、动作、上下文或物理线索的条件化被适配到具体领域。
+    - 近期研究更多在标准数据集或基准上报告生成质量、策略性能或一致性证据，而非只做定性展示。
+    - 多数设定假设动作、语言或上下文信号已知或可解析，并作为模型输入或评测条件。
     分歧:
-    - 条件化策略不同：物理信息深度/关键点监督、组合语言原语、统一视频-动作扩散和上下文潜在状态推断各自强调不同的结构来源。
-    - 评测靶点不同：驾驶数据、机器人操作数据、Atari/CARL控制基准以及Minecraft/开放域视频基准施加不同的泛化压力。
-    - 部署与交互假设不同：有的偏重离线视频生成或预训练，有的聚焦闭环策略学习或动作条件控制。
+    - 表示方式不同：有的学习潜在状态空间动力学以优化策略，有的生成高维视频作为世界模拟器。
+    - 监督目标侧重不同：像素级生成保真度、物理合理性和下游策略成功之间的权重有所差异。
+    - 评测设定不同：开放环预测与闭环控制并存，涵盖Atari、CARL、驾驶数据、Minecraft和开放域视频。
     开放问题:
-    - 在CARL、RT-X、Atari、Nuscenes、OpenDV-2K或Waymo上的改进能否迁移到未见本体、领域和物理环境，尤其当前仅在少数任务或仿真中测试？
-    - 面对当前基准揭示的长程记忆一致性和跨动作空间泛化难题，什么模型设计能够稳定保持一致性？
-    - 哪些指标能把视频保真或基准成功与真实安全、任务成功率连接起来；缺失的代码、数据、基线或局限性细节应如何作为验证缺口处理？
+    - 在NuScenes、OpenDV-2K和Waymo等驾驶数据集上的提升能否迁移到真实安全或闭环运营？
+    - 世界模型面对训练中未见的原语、上下文、本体或动作空间时如何保持可靠泛化？
+    - 哪些基准指标能有效预测真实机器人策略成功率、长期记忆一致性和动作控制？
   synthesis_status: llm
   generation_notes: []
