@@ -1,7 +1,7 @@
 # Matrix-Game 2.0: An Open-Source, Real-Time, and Streaming Interactive World Model
 
 - Status: planned
-- Generated at: 2026-12-21T04:36:28Z
+- Generated at: 2026-12-22T06:07:06Z
 - Read-first score: 77.8
 - Paper: https://arxiv.org/abs/2508.13009
 - Code: https://github.com/SkyworkAI/Matrix-Game/tree/main/Matrix-Game-2
