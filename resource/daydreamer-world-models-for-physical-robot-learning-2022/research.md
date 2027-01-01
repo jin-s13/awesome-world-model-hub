@@ -1,20 +1,20 @@
 # DayDreamer: World Models for Physical Robot Learning
 
 - Status: planned
-- Generated at: 2026-06-30T02:41:05Z
-- Read-first score: 81.7
+- Generated at: 2027-01-01T05:57:53Z
+- Read-first score: 78.3
 - Paper: https://proceedings.mlr.press/v205/wu23c/wu23c.pdf
 - Code: https://github.com/danijar/daydreamer
 
 ## Score Signals
 
-- citation_impact: 100.0 - Uses OpenAlex-shaped citation metadata as a bibliometric attention signal, separate from paper quality.
+- citation_impact: 99.8 - Uses OpenAlex-shaped citation metadata as a bibliometric attention signal, separate from paper quality.
+- citation_velocity: 94.1 - Citation velocity estimates citations per publication-year to reduce old-paper bias.
 - topical_relevance: 87.1 - Uses existing LLM keyword relevance scores normalized to 0-100.
 - methodology_quality: 80 - Screens visible abstract and analysis fields for experiment, dataset, baseline, metric, and limitation evidence.
 - reproducibility: 73 - Screens links and visible text for paper, code, dataset, artifact, and repository signals.
-- citation_velocity: 69.0 - Citation velocity estimates citations per publication-year to reduce old-paper bias.
-- recency: 56.5 - Uses a gentle age decay so recent papers surface without erasing older foundations.
-- graph_prestige: 0.0 - No local citation edges were available, so graph prestige is excluded.
+- recency: 49.0 - Uses a gentle age decay so recent papers surface without erasing older foundations.
+- graph_prestige: 44.7 - PageRank-style prestige over the local citation graph built from available OpenAlex references.
 
 ## Critique
 

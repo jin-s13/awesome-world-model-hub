@@ -1,8 +1,8 @@
 # STORM: Efficient Stochastic Transformer based World Models for Reinforcement Learning
 
 - Status: planned
-- Generated at: 2026-12-31T05:33:57Z
-- Read-first score: 80.2
+- Generated at: 2027-01-01T05:57:53Z
+- Read-first score: 79.5
 - Paper: https://arxiv.org/pdf/2310.09615
 - Code: https://github.com/weipu-zhang/STORM
 
@@ -11,7 +11,7 @@
 - topical_relevance: 82.9 - Uses existing LLM keyword relevance scores normalized to 0-100.
 - reproducibility: 81 - Screens links and visible text for paper, code, dataset, artifact, and repository signals.
 - methodology_quality: 80 - Screens visible abstract and analysis fields for experiment, dataset, baseline, metric, and limitation evidence.
-- recency: 65.1 - Uses a gentle age decay so recent papers surface without erasing older foundations.
+- recency: 56.5 - Uses a gentle age decay so recent papers surface without erasing older foundations.
 - citation_impact: 0.0 - No OpenAlex identifier was available for this paper.
 - graph_prestige: 0.0 - PageRank-style prestige over the local citation graph built from available OpenAlex references.
 - citation_velocity: 0.0 - No OpenAlex identifier was available for this paper.

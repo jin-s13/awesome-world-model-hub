@@ -1,18 +1,18 @@
 # Matrix-Game 2.0: An Open-Source, Real-Time, and Streaming Interactive World Model
 
 - Status: planned
-- Generated at: 2026-12-31T05:33:57Z
-- Read-first score: 77.8
+- Generated at: 2027-01-01T05:57:53Z
+- Read-first score: 77.6
 - Paper: https://arxiv.org/abs/2508.13009
 - Code: https://github.com/SkyworkAI/Matrix-Game/tree/main/Matrix-Game-2
 
 ## Score Signals
 
+- citation_velocity: 92.3 - Citation velocity estimates citations per publication-year to reduce old-paper bias.
 - graph_prestige: 89.5 - PageRank-style prestige over the local citation graph built from available OpenAlex references.
-- citation_velocity: 88.2 - Citation velocity estimates citations per publication-year to reduce old-paper bias.
-- recency: 86.7 - Uses a gentle age decay so recent papers surface without erasing older foundations.
 - reproducibility: 85 - Screens links and visible text for paper, code, dataset, artifact, and repository signals.
 - citation_impact: 81.9 - Uses OpenAlex-shaped citation metadata as a bibliometric attention signal, separate from paper quality.
+- recency: 75.1 - Uses a gentle age decay so recent papers surface without erasing older foundations.
 - topical_relevance: 68.6 - Uses existing LLM keyword relevance scores normalized to 0-100.
 - methodology_quality: 60 - Screens visible abstract and analysis fields for experiment, dataset, baseline, metric, and limitation evidence.
 

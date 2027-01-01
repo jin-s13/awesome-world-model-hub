@@ -1,16 +1,16 @@
 # Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets
 
 - Status: planned
-- Generated at: 2026-12-31T05:33:57Z
-- Read-first score: 79.3
+- Generated at: 2027-01-01T05:57:53Z
+- Read-first score: 78.3
 - Paper: https://arxiv.org/abs/2504.02792
 - Code: https://github.com/WEIRDLabUW/unified-world-model
 
 ## Score Signals
 
-- recency: 86.7 - Uses a gentle age decay so recent papers surface without erasing older foundations.
 - reproducibility: 85 - Screens links and visible text for paper, code, dataset, artifact, and repository signals.
 - topical_relevance: 80.0 - Uses existing LLM keyword relevance scores normalized to 0-100.
+- recency: 75.1 - Uses a gentle age decay so recent papers surface without erasing older foundations.
 - methodology_quality: 70 - Screens visible abstract and analysis fields for experiment, dataset, baseline, metric, and limitation evidence.
 - citation_impact: 0.0 - No OpenAlex identifier was available for this paper.
 - graph_prestige: 0.0 - PageRank-style prestige over the local citation graph built from available OpenAlex references.

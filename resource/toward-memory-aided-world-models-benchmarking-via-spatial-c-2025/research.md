@@ -1,16 +1,16 @@
 # Toward Memory-Aided World Models: Benchmarking via Spatial Consistency
 
 - Status: planned
-- Generated at: 2026-12-31T05:33:57Z
-- Read-first score: 81.4
+- Generated at: 2027-01-01T05:57:53Z
+- Read-first score: 80.4
 - Paper: https://arxiv.org/abs/2505.22976
 - Code: https://github.com/Kevin-lkw/LoopNav
 
 ## Score Signals
 
 - reproducibility: 100.0 - Screens links and visible text for paper, code, dataset, artifact, and repository signals.
-- recency: 86.7 - Uses a gentle age decay so recent papers surface without erasing older foundations.
 - methodology_quality: 80 - Screens visible abstract and analysis fields for experiment, dataset, baseline, metric, and limitation evidence.
+- recency: 75.1 - Uses a gentle age decay so recent papers surface without erasing older foundations.
 - topical_relevance: 70.0 - Uses existing LLM keyword relevance scores normalized to 0-100.
 - citation_impact: 0.0 - No OpenAlex identifier was available for this paper.
 - graph_prestige: 0.0 - PageRank-style prestige over the local citation graph built from available OpenAlex references.
