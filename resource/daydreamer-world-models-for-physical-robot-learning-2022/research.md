@@ -1,7 +1,7 @@
 # DayDreamer: World Models for Physical Robot Learning
 
 - Status: planned
-- Generated at: 2027-01-01T05:57:53Z
+- Generated at: 2027-01-02T05:19:00Z
 - Read-first score: 78.3
 - Paper: https://proceedings.mlr.press/v205/wu23c/wu23c.pdf
 - Code: https://github.com/danijar/daydreamer
